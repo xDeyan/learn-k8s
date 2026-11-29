@@ -9,6 +9,7 @@ on:
       - '.github/workflows/build-and-test-images.yml'
       - 'product-service/**'
       - 'pricing-service/**'
+      - 'database-migrator/**'
       - 'pom.xml'
 
 permissions:
@@ -69,6 +70,7 @@ jobs:
           path: |
             product-service/target/*.jar*
             pricing-service/target/*.jar*
+            database-migrator/target/*.jar*
           if-no-files-found: error
 
   build-image:
@@ -80,6 +82,7 @@ jobs:
         service:
           - product-service
           - pricing-service
+          - database-migrator
 
     steps:
       - name: Check out source

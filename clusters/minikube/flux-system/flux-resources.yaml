@@ -37,6 +37,7 @@ spec:
         - clusters/minikube/values/common.yaml
         - clusters/minikube/values/pricing-service.yaml
         - clusters/minikube/values/product-service.yaml
+        - clusters/minikube/values/database-migrator.yaml
 
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
@@ -56,6 +57,16 @@ metadata:
   namespace: flux-system
 spec:
   image: ghcr.io/xdeyan/product-service
+  interval: 1m
+
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: database-migrator
+  namespace: flux-system
+spec:
+  image: ghcr.io/xdeyan/database-migrator
   interval: 1m
 
 ---
@@ -80,6 +91,19 @@ metadata:
 spec:
   imageRepositoryRef:
     name: product-service
+  policy:
+    semver:
+      range: ">=0.0.0-0"
+
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: database-migrator
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: database-migrator
   policy:
     semver:
       range: ">=0.0.0-0"

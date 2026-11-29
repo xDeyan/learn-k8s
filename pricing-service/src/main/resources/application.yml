@@ -12,6 +12,9 @@ spring:
   application:
     name: pricing-service
 
+  flyway:
+    enabled: false
+
   web:
     error:
       include-message: always

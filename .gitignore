@@ -44,3 +44,4 @@ build/
 /frontend/
 /app/charts/backend-service-0.1.0.tgz
 /terraform/
+/e2e-testing/

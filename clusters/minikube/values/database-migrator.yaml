@@ -1,0 +1,3 @@
+database-migrator:
+  image:
+    tag: "0.0.1-SNAPSHOT" # {"$imagepolicy": "flux-system:database-migrator:tag"}

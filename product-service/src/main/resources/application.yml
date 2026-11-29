@@ -12,6 +12,9 @@ spring:
   application:
     name: product-service
 
+  flyway:
+    enabled: false
+
   web:
     error:
       include-message: always

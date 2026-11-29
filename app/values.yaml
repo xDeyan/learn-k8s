@@ -1,5 +1,11 @@
 global:
   deploymentMode: default
+
+database-migrator:
+  image:
+    repository: ghcr.io/xdeyan/database-migrator
+    tag: "0.0.1-SNAPSHOT"
+
 pricing-service:
   image:
     repository: ghcr.io/xdeyan/pricing-service
@@ -14,6 +20,7 @@ pricing-service:
   livenessProbe:
     httpGet:
       path: "/pricing-service/actuator/health/liveness"
+
 product-service:
   image:
     repository: ghcr.io/xdeyan/product-service
