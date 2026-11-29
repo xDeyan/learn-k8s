@@ -1,11 +1,12 @@
-{{- $migrator := index .Values "database-migrator" }}
+{{- with index .Values "database-migrator" }}
+{{- if .enabled }}
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ .Release.Name }}-database-migrator
+  name: {{ $.Release.Name }}-database-migrator
   labels:
     app.kubernetes.io/name: database-migrator
-    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/instance: {{ $.Release.Name }}
   annotations:
     "helm.sh/hook": pre-install,pre-upgrade
     "helm.sh/hook-weight": "-5"
@@ -17,12 +18,12 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: database-migrator
-        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/instance: {{ $.Release.Name }}
     spec:
       restartPolicy: Never
       containers:
         - name: database-migrator
-          image: {{ $migrator.image.repository }}:{{ $migrator.image.tag }}
+          image: {{ .image.repository }}:{{ .image.tag }}
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
@@ -38,3 +39,5 @@ spec:
                 secretKeyRef:
                   name: postgres-secret
                   key: password
+{{- end }}
+{{- end }}

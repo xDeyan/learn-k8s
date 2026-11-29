@@ -2,6 +2,7 @@ global:
   deploymentMode: default
 
 database-migrator:
+  enabled: false
   image:
     repository: ghcr.io/xdeyan/database-migrator
     tag: "0.0.1-SNAPSHOT"
