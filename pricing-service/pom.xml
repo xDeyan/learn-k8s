@@ -6,9 +6,9 @@
 
     <parent>
         <groupId>bg.dyurukov.learnk8s</groupId>
-        <artifactId>learn-k8s</artifactId>
+        <artifactId>service-parent</artifactId>
         <version>0.0.1-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
+        <relativePath>../service-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>pricing-service</artifactId>
