@@ -1,4 +1,4 @@
 database-migrator:
   enabled: true
   image:
-    tag: "0.0.1-SNAPSHOT-42" # {"$imagepolicy": "flux-system:database-migrator:tag"}
+    tag: "0.0.1-SNAPSHOT-43" # {"$imagepolicy": "flux-system:database-migrator:tag"}
