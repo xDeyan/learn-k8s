@@ -10,7 +10,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -38,11 +37,6 @@ class PricingController {
                 .filter(byProductId(productId))
                 .findFirst()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND.value(), "No pricing found for product id '" + productId + "'", null));
-    }
-
-    @PostMapping
-    public void create(@RequestBody Map<String, Object> body) {
-
     }
 
     private Predicate<PriceDto> byProductId(UUID productId) {
