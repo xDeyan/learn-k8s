@@ -3,4 +3,4 @@ product-service:
     tag: "0.0.1-SNAPSHOT-44" # {"$imagepolicy": "flux-system:product-service:tag"}
   env:
     SERVER_SERVLET_CONTEXTPATH: "/product-service"
-    DATA: "sdfsdfs"
+    DATA: "aaaaaaaaaaaaaaaaaaaaaa"
