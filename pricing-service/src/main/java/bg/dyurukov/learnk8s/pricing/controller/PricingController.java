@@ -39,6 +39,11 @@ class PricingController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND.value(), "No pricing found for product id '" + productId + "'", null));
     }
 
+    @PostMapping
+    public void asd(@RequestBody PriceDto body) {
+
+    }
+
     private Predicate<PriceDto> byProductId(UUID productId) {
         return price -> price.productId().equals(productId);
     }
